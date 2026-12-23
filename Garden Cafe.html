@@ -3,28 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Secret Carden Cafe</title>
+<title>Secret Garden Cafe</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="호젓한 정원에서 따뜻한 한 잔을 즐기는 동네 카페">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap">
 <style>
   :root {
-    --mist: #edf3ea;
-    --leaf-pale: #d5e3cf;
-    --leaf: #5f8a5b;
-    --forest: #1f4032;
-    --ink: #20302a;
-    --muted: #4d6156;
-    --bloom: #f0b7b3;
-    --white: #fbfdf9;
-    --title: "Gowun Batang", "Batang", serif;
-    --body: "Gowun Dodum", "Malgun Gothic", sans-serif;
+    --cream: #f7ead3;
+    --wheat: #f0d3a0;
+    --amber: #b85a24;
+    --chestnut: #4a2416;
+    --ink: #38211a;
+    --muted: #6e4f3e;
+    --maple: #c9401f;
+    --ivory: #fffaf0;
+    --body: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
   }
   * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: smooth; }
   body {
-    background: var(--mist);
+    background: var(--cream);
     color: var(--ink);
     font-family: var(--body);
     font-size: 17px;
@@ -32,46 +29,53 @@
     word-break: keep-all;
   }
   a { color: inherit; }
-  a:focus-visible { outline: 3px solid var(--leaf); outline-offset: 4px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
   section { scroll-margin-top: 84px; }
   .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
-  h1, h2, h3 { font-family: var(--title); line-height: 1.35; }
+  h1, h2, h3 { line-height: 1.35; letter-spacing: -0.02em; }
   h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); margin-bottom: 32px; }
 
-  header { position: sticky; top: 0; z-index: 2; background: var(--mist); border-bottom: 1px solid var(--leaf-pale); }
+  header { position: sticky; top: 0; z-index: 2; background: var(--cream); border-bottom: 1px solid var(--wheat); }
   header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 24px; padding-block: 14px; }
-  .brand { font-family: var(--title); font-size: 1.3rem; font-weight: 700; text-decoration: none; color: var(--forest); }
+  .brand { font-size: 1.3rem; font-weight: 700; text-decoration: none; color: var(--chestnut); }
   nav { display: flex; gap: 24px; }
   nav a { text-decoration: none; padding-block: 6px; white-space: nowrap; }
   nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 
   .hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 48px; padding-block: 64px 88px; }
-  h1 { font-size: clamp(2rem, 4.3vw, 3.3rem); color: var(--forest); margin-bottom: 36px; }
+  h1 { font-size: clamp(2rem, 4.3vw, 3.3rem); color: var(--chestnut); margin-bottom: 36px; }
   h1 span { display: block; }
-  .button { display: inline-block; background: var(--forest); color: var(--white); text-decoration: none; padding: 13px 30px; border-radius: 8px; }
-  .button:hover { background: #2f5a47; }
+  .button { display: inline-block; background: var(--chestnut); color: var(--ivory); text-decoration: none; padding: 13px 30px; border-radius: 8px; }
+  .button:hover { background: #70391f; }
   .hero svg { display: block; width: 100%; max-width: 440px; margin-inline: auto; }
 
-  .menu { background: var(--white); padding-block: 80px; }
-  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  .card { display: flex; flex-direction: column; background: var(--mist); border-radius: 12px; padding: 26px 22px; }
+  .pick { padding-bottom: 72px; text-align: center; }
+  .pick button { border: 0; background: var(--amber); font: inherit; font-weight: 700; cursor: pointer; }
+  .pick button:hover { background: #994819; }
+  .pick p { min-height: 1.75em; margin-top: 18px; color: var(--chestnut); font-size: 1.3rem; font-weight: 700; }
+
+  .menu { background: var(--ivory); padding-block: 80px; }
+  .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+  .card { display: flex; flex-direction: column; background: var(--cream); border-radius: 12px; padding: 26px 22px; transition: transform .25s ease, box-shadow .25s ease; }
+  @media (hover: hover) { .card:hover { transform: translateY(-6px); box-shadow: 0 10px 20px rgb(74 36 22 / .16); } }
   .card svg { width: 64px; height: 64px; margin-bottom: 20px; }
   .card h3 { font-size: 1.25rem; margin-bottom: 6px; }
   .card p { color: var(--muted); font-size: 1rem; }
-  .card .price { margin-top: auto; padding-top: 20px; color: var(--forest); font-size: 1.1rem; font-weight: 700; }
+  .card .price { margin-top: auto; padding-top: 20px; color: var(--chestnut); font-size: 1.1rem; font-weight: 700; }
 
-  .about { background: var(--forest); color: var(--white); padding-block: 88px; }
+  .about { background: var(--chestnut); color: var(--ivory); padding-block: 88px; }
   .about .wrap { display: grid; grid-template-columns: 1fr 2fr; gap: 24px 48px; }
-  .about p { font-family: var(--title); font-size: clamp(1.1rem, 2.2vw, 1.4rem); }
+  .about p { font-size: clamp(1.1rem, 2.2vw, 1.4rem); }
   .about p + p { margin-top: 14px; }
 
   .visit { padding-block: 80px; }
   dl { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-  dt { font-family: var(--title); font-weight: 700; font-size: 1.2rem; color: var(--forest); margin-bottom: 8px; }
+  dt { font-weight: 700; font-size: 1.2rem; color: var(--chestnut); margin-bottom: 8px; }
 
-  footer { border-top: 1px solid var(--leaf-pale); padding-block: 28px; }
+  footer { border-top: 1px solid var(--wheat); padding-block: 28px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 
+  @media (max-width: 1100px) { .cards { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 900px) { .cards { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 720px) {
     .hero { grid-template-columns: 1fr; padding-block: 44px 56px; }
@@ -80,13 +84,13 @@
     dl { gap: 28px; grid-template-columns: 1fr; }
   }
   @media (max-width: 480px) { .cards { grid-template-columns: 1fr; } section { scroll-margin-top: 110px; } }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card { transition: none; } .card:hover { transform: none; } }
 </style>
 </head>
 <body>
 <header id="top">
   <div class="wrap">
-    <a class="brand" href="#top">Secret Carden Cafe</a>
+    <a class="brand" href="#top">Secret Garden Cafe</a>
     <nav aria-label="주요 메뉴">
       <a href="#menu">메뉴</a>
       <a href="#about">소개</a>
@@ -104,35 +108,46 @@
     <svg viewBox="0 0 440 500" role="img" aria-label="아치문 너머 정원 탁자에 놓인 따뜻한 찻잔 그림">
       <defs>
         <clipPath id="arch"><path d="M30 490V210a190 190 0 0 1 380 0v280z"/></clipPath>
-        <g id="flower">
-          <g fill="#f0b7b3"><circle cy="-8" r="7"/><circle cx="8" cy="-2" r="7"/><circle cx="5" cy="7" r="7"/><circle cx="-5" cy="7" r="7"/><circle cx="-8" cy="-2" r="7"/></g>
-          <circle r="4" fill="#fbfdf9"/>
-        </g>
+        <path id="maple" d="M0-16l4 7 5-3-1 7 8-1-4 6 3 3-9 3h-5v8h-2v-8h-5l-9-3 3-3-4-6 8 1-1-7 5 3z"/>
       </defs>
       <g clip-path="url(#arch)">
-        <path fill="#d5e3cf" d="M0 0h440v500H0z"/>
-        <circle cx="300" cy="130" r="42" fill="#fbfdf9"/>
-        <path fill="#a9c6a1" d="M0 290q70-90 150-40t150-20 140 30v240H0z"/>
-        <path fill="#5f8a5b" d="M0 370q90-60 190-20t250-30v180H0z"/>
-        <path fill="#1f4032" d="M0 450q110-34 220-10t220-10v70H0z"/>
-        <g fill="none" stroke="#1f4032" stroke-width="5" stroke-linecap="round"><path d="M62 460q-10-130 24-230M378 460q14-110-16-190"/></g>
-        <g fill="#1f4032">
+        <path fill="#f0d3a0" d="M0 0h440v500H0z"/>
+        <circle cx="300" cy="130" r="42" fill="#fffaf0"/>
+        <path fill="#dc9a45" d="M0 290q70-90 150-40t150-20 140 30v240H0z"/>
+        <path fill="#b85a24" d="M0 370q90-60 190-20t250-30v180H0z"/>
+        <path fill="#4a2416" d="M0 450q110-34 220-10t220-10v70H0z"/>
+        <g fill="none" stroke="#4a2416" stroke-width="5" stroke-linecap="round"><path d="M62 460q-10-130 24-230M378 460q14-110-16-190"/></g>
+        <g fill="#4a2416">
           <ellipse cx="48" cy="350" rx="26" ry="11" transform="rotate(35 48 350)"/><ellipse cx="88" cy="318" rx="26" ry="11" transform="rotate(-35 88 318)"/>
           <ellipse cx="52" cy="280" rx="24" ry="10" transform="rotate(35 52 280)"/><ellipse cx="102" cy="250" rx="24" ry="10" transform="rotate(-40 102 250)"/>
           <ellipse cx="362" cy="370" rx="26" ry="11" transform="rotate(35 362 370)"/><ellipse cx="402" cy="335" rx="26" ry="11" transform="rotate(-35 402 335)"/>
           <ellipse cx="356" cy="312" rx="24" ry="10" transform="rotate(35 356 312)"/>
         </g>
-        <use href="#flower" x="86" y="226"/><use href="#flower" x="362" y="266"/>
-        <use href="#flower" x="110" y="446"/><use href="#flower" x="334" y="452"/><use href="#flower" x="72" y="474"/><use href="#flower" x="374" y="480"/>
+        <use href="#maple" transform="translate(86 226) rotate(-15) scale(1.3)" fill="#c9401f"/>
+        <use href="#maple" transform="translate(362 266) rotate(15) scale(1.3)" fill="#c9401f"/>
+        <use href="#maple" transform="translate(150 150) rotate(35) scale(0.9)" fill="#c0622a"/>
+        <use href="#maple" transform="translate(225 105) rotate(-30) scale(0.7)" fill="#c9401f"/>
+        <use href="#maple" transform="translate(345 215) rotate(60) scale(0.8)" fill="#c0622a"/>
+        <use href="#maple" transform="translate(128 205) rotate(80) scale(0.6)" fill="#dc9a45"/>
+        <use href="#maple" transform="translate(110 452) rotate(20) scale(1.2)" fill="#e0a02c"/>
+        <use href="#maple" transform="translate(334 456) rotate(-25) scale(1.2)" fill="#c9401f"/>
+        <use href="#maple" transform="translate(70 474) rotate(-40) scale(1.1)" fill="#c9401f"/>
+        <use href="#maple" transform="translate(376 478) rotate(40) scale(1.1)" fill="#e0a02c"/>
+        <use href="#maple" transform="translate(165 476) rotate(75) scale(0.9)" fill="#c0622a"/>
       </g>
-      <g stroke="#fbfdf9" stroke-width="9" stroke-linecap="round"><path d="M220 366v112M220 476l-38 12M220 476l38 12"/></g>
-      <ellipse cx="220" cy="364" rx="100" ry="15" fill="#fbfdf9"/>
-      <ellipse cx="220" cy="357" rx="50" ry="7" fill="#a9c6a1"/>
-      <path d="M182 298h76v22q0 34-38 34t-38-34z" fill="#1f4032"/>
-      <path d="M258 306q24-2 20 16t-28 14" fill="none" stroke="#1f4032" stroke-width="7"/>
-      <path d="M206 280q-10-14 0-26t0-26M234 280q-10-14 0-26t0-26" fill="none" stroke="#fbfdf9" stroke-width="5" stroke-linecap="round"/>
-      <path d="M30 490V210a190 190 0 0 1 380 0v280" fill="none" stroke="#1f4032" stroke-width="10"/>
+      <g stroke="#fffaf0" stroke-width="9" stroke-linecap="round"><path d="M220 366v112M220 476l-38 12M220 476l38 12"/></g>
+      <ellipse cx="220" cy="364" rx="100" ry="15" fill="#fffaf0"/>
+      <ellipse cx="220" cy="357" rx="50" ry="7" fill="#dc9a45"/>
+      <path d="M182 298h76v22q0 34-38 34t-38-34z" fill="#4a2416"/>
+      <path d="M258 306q24-2 20 16t-28 14" fill="none" stroke="#4a2416" stroke-width="7"/>
+      <path d="M206 280q-10-14 0-26t0-26M234 280q-10-14 0-26t0-26" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round"/>
+      <path d="M30 490V210a190 190 0 0 1 380 0v280" fill="none" stroke="#4a2416" stroke-width="10"/>
     </svg>
+  </section>
+
+  <section class="pick wrap" aria-label="오늘의 추천">
+    <button class="button" type="button" id="pick-button">오늘의 추천</button>
+    <p id="pick-result" aria-live="polite"></p>
   </section>
 
   <section class="menu" id="menu">
@@ -140,25 +155,31 @@
       <h2>메뉴</h2>
       <div class="cards">
         <article class="card">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 24h36v14q0 16-18 16T10 38z" fill="#1f4032"/><path d="M46 28q12 0 9 9t-12 7" fill="none" stroke="#1f4032" stroke-width="4"/><path d="M22 18q-4-5 0-9M34 18q-4-5 0-9" fill="none" stroke="#5f8a5b" stroke-width="3" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 24h36v14q0 16-18 16T10 38z" fill="#4a2416"/><path d="M46 28q12 0 9 9t-12 7" fill="none" stroke="#4a2416" stroke-width="4"/><path d="M22 18q-4-5 0-9M34 18q-4-5 0-9" fill="none" stroke="#b85a24" stroke-width="3" stroke-linecap="round"/></svg>
           <h3>정원 드립커피</h3>
           <p>주문 즉시 천천히 내리는 고소한 커피</p>
           <p class="price">5,500원</p>
         </article>
         <article class="card">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58V24" stroke="#1f4032" stroke-width="4" stroke-linecap="round"/><path d="M32 30Q14 28 14 8q18 2 18 22zM32 42q18-2 20-20-18 0-20 20z" fill="#5f8a5b"/></svg>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58V24" stroke="#4a2416" stroke-width="4" stroke-linecap="round"/><path d="M32 30Q14 28 14 8q18 2 18 22zM32 42q18-2 20-20-18 0-20 20z" fill="#7d8038"/></svg>
           <h3>쑥 라떼</h3>
           <p>향긋한 쑥에 따뜻한 우유를 더한 한 잔</p>
           <p class="price">6,000원</p>
         </article>
         <article class="card">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58V30" stroke="#1f4032" stroke-width="4" stroke-linecap="round"/><g fill="#f0b7b3"><circle cx="32" cy="12" r="9"/><circle cx="43" cy="20" r="9"/><circle cx="39" cy="32" r="9"/><circle cx="25" cy="32" r="9"/><circle cx="21" cy="20" r="9"/></g><circle cx="32" cy="23" r="6" fill="#1f4032"/></svg>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M36 3a10 10 0 1 0 9 15A9 9 0 0 1 36 3z" fill="#e0a02c"/><path d="M10 30h36v10q0 16-18 16T10 40z" fill="#4a2416"/><path d="M46 33q12 0 9 9t-12 6" fill="none" stroke="#4a2416" stroke-width="4"/><path d="M10 30h36v5q-9 5-18 0t-18 0z" fill="#dc9a45"/></svg>
+          <h3>달빛 라떼</h3>
+          <p>달빛처럼 부드러운 우유 거품을 올린 라떼</p>
+          <p class="price">5,500원</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58V30" stroke="#4a2416" stroke-width="4" stroke-linecap="round"/><g fill="#c9401f"><circle cx="32" cy="12" r="9"/><circle cx="43" cy="20" r="9"/><circle cx="39" cy="32" r="9"/><circle cx="25" cy="32" r="9"/><circle cx="21" cy="20" r="9"/></g><circle cx="32" cy="23" r="6" fill="#4a2416"/></svg>
           <h3>꽃잎 허브차</h3>
           <p>캐모마일과 장미 꽃잎을 우린 은은한 차</p>
           <p class="price">6,500원</p>
         </article>
         <article class="card">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 50 16q8 6 8 14z" fill="#5f8a5b"/><path d="M8 30h50v22H8z" fill="#a9c6a1"/><path d="M8 39h50v5H8z" fill="#fbfdf9"/><circle cx="43" cy="15" r="6" fill="#f0b7b3"/></svg>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 50 16q8 6 8 14z" fill="#b85a24"/><path d="M8 30h50v22H8z" fill="#dc9a45"/><path d="M8 39h50v5H8z" fill="#fffaf0"/><circle cx="43" cy="15" r="6" fill="#c9401f"/></svg>
           <h3>당근 케이크</h3>
           <p>크림치즈를 듬뿍 올린 촉촉한 케이크</p>
           <p class="price">7,000원</p>
@@ -192,8 +213,19 @@
   <div class="wrap">
     <!-- 실제 전화번호로 바꿔주세요 -->
     <span>전화 000-0000-0000</span>
-    <span>© 2026 후원 다방</span>
+    <span>© 2026 Secret Garden Cafe</span>
   </div>
 </footer>
+<script>
+  // 메뉴 카드의 이름을 그대로 읽어 오므로, 카드를 추가하거나 바꾸면 추천에도 반영됩니다.
+  const pickResult = document.getElementById('pick-result');
+  let lastPick = '';
+  document.getElementById('pick-button').addEventListener('click', () => {
+    const names = [...document.querySelectorAll('#menu .card h3')].map(h => h.textContent.trim());
+    const choices = names.filter(name => name !== lastPick); // 같은 메뉴가 연달아 나오지 않게
+    lastPick = choices[Math.floor(Math.random() * choices.length)];
+    pickResult.textContent = `오늘은 ${lastPick} 어떠세요?`;
+  });
+</script>
 </body>
 </html>
