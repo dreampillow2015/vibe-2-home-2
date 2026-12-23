@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gil을 소개합니다</title>
+<meta name="description" content="영화와 공연, 여행을 좋아하는 Gil의 소개 페이지">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-deep: #0a1530;
+    --navy: #10214a;
+    --navy-mid: #25417f;
+    --sky: #b3c6ee;
+    --paper: #edf2fc;
+    --lamp: #ffc97a;
+    --serif: "Hahmlet", "Batang", serif;
+    --sans: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    --stub: 92px;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  html { background: var(--navy-deep); }
+
+  body {
+    background: var(--navy);
+    color: var(--paper);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .wrap {
+    width: min(1120px, 100% - 3rem);
+    margin-inline: auto;
+  }
+
+  /* 소개 */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(var(--navy-deep), var(--navy));
+    padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(4rem, 8vw, 6.5rem);
+  }
+
+  .road {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--navy-mid);
+    stroke-width: 2;
+    stroke-dasharray: 3 11;
+    stroke-linecap: round;
+  }
+
+  .hero .wrap {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 2rem;
+    row-gap: 1.75rem;
+    align-content: center;
+  }
+
+  .character {
+    grid-area: 1 / 2 / span 2;
+    justify-self: center;
+    align-self: center;
+    display: block;
+    width: auto;
+    height: clamp(560px, 56vw, 720px);
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(9rem, 29vw, 22rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+  }
+
+  .intro { max-width: 30rem; }
+
+  .intro .lead {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    line-height: 1.5;
+    color: var(--lamp);
+    margin-bottom: 1.25rem;
+    text-wrap: balance;
+  }
+
+  .intro p + p { margin-top: 0.9rem; }
+  .intro p:not(.lead) { color: #d5dff5; }
+
+  /* 취미 */
+  .hobbies { padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(4rem, 8vw, 7rem); }
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    line-height: 1.35;
+  }
+
+  .hobbies .sub { color: var(--sky); margin: 0.5rem 0 2.5rem; }
+
+  .tickets {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .ticket {
+    --bg: var(--paper);
+    --ink: var(--navy);
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 10px;
+    /* 절취선 양쪽의 반원 홈 */
+    -webkit-mask:
+      radial-gradient(circle 12px at 0 calc(100% - var(--stub)), #0000 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 12px at 100% calc(100% - var(--stub)), #0000 97%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle 12px at 0 calc(100% - var(--stub)), #0000 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 12px at 100% calc(100% - var(--stub)), #0000 97%, #000) right / 51% 100% no-repeat;
+    transition: transform 0.25s ease-out;
+  }
+
+  .ticket:nth-child(2) { --bg: var(--lamp); }
+  .ticket:nth-child(3) { --bg: var(--sky); }
+
+  .ticket-body { flex: 1; padding: 1.9rem 1.75rem 1.75rem; }
+
+  .ticket svg {
+    display: block;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 2.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ticket h3 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1.3;
+    margin-bottom: 0.6rem;
+  }
+
+  .ticket-body p { font-size: 1rem; line-height: 1.7; }
+
+  .stub {
+    height: var(--stub);
+    margin: 0 1.75rem;
+    border-top: 2px dashed var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .barcode {
+    flex: none;
+    width: 68px;
+    height: 34px;
+    background: repeating-linear-gradient(90deg,
+      var(--ink) 0 2px, #0000 2px 5px, var(--ink) 5px 9px, #0000 9px 11px,
+      var(--ink) 11px 12px, #0000 12px 17px);
+  }
+
+  footer {
+    background: var(--navy-deep);
+    color: var(--sky);
+    padding: 2.25rem 0;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .ticket:hover { transform: translateY(-8px) rotate(-1deg); }
+  }
+
+  @media (max-width: 860px) {
+    .road { display: none; }
+    .hero .wrap { grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.5rem; row-gap: 1.5rem; }
+    .character { grid-area: 1 / 2; height: clamp(340px, 75vw, 480px); }
+    h1 { align-self: end; font-size: clamp(8rem, 36vw, 15rem); }
+    .intro { grid-column: 1 / -1; }
+    .tickets { grid-template-columns: 1fr; max-width: 30rem; }
+    .ticket svg { margin-bottom: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="road" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+    <path vector-effect="non-scaling-stroke" d="M-20 50 C 220 0, 420 90, 660 50 S 1170 20, 1150 230 S 740 360, 760 470 S 980 570, 1220 530"/>
+  </svg>
+  <div class="wrap">
+    <h1>Gil</h1>
+    <!-- 실제 사진이나 다른 이미지로 바꾸려면 src의 파일 이름만 바꾸면 됩니다 -->
+    <img class="character" src="gil-character.svg" width="220" height="826" alt="앞머리가 있는 짧은 갈색 웨이브 머리에 베이지 카디건, 흰 티셔츠, 청바지를 입고 웃고 있는 50대 여성">
+    <div class="intro">
+      <p class="lead">이름처럼, 새로운 길을 걷는 걸 좋아합니다.</p>
+      <p>안녕하세요, Gil입니다. 호기심이 많아서 처음 보는 것 앞에서는 늘 걸음이 느려집니다.</p>
+      <p>좋은 이야기를 만나면 오래 곱씹고, 마음에 남은 장면은 꼭 누군가와 나눕니다. 서두르기보다 꾸준히, 매일 조금씩 나아가려고 합니다.</p>
+    </div>
+  </div>
+</header>
+
+<main class="hobbies">
+  <div class="wrap">
+    <h2>좋아하는 취미</h2>
+    <p class="sub">티켓 한 장이면 하루가 즐거워지는 것들이에요.</p>
+
+    <ul class="tickets">
+      <li class="ticket">
+        <div class="ticket-body">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M6 20h36v20a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/>
+            <path d="M6 20 4.500 12.500 39.500 5.500 41 13z"/>
+            <path d="m14 10.600 4.500 6.900M24 8.600l4.500 6.900M20 26.500v9l8-4.500z"/>
+          </svg>
+          <h3>영화 보기</h3>
+          <p>불이 꺼지고 첫 장면이 시작되는 순간을 좋아해요. 엔딩 크레딧이 끝날 때까지 자리를 지키는 편입니다.</p>
+        </div>
+        <div class="stub"><span>팝콘은 필수</span><span class="barcode" aria-hidden="true"></span></div>
+      </li>
+
+      <li class="ticket">
+        <div class="ticket-body">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="17" y="4" width="14" height="24" rx="7"/>
+            <path d="M10 21v1a14 14 0 0 0 28 0v-1M24 36v8M16 44h16M17 13h5M17 19h5"/>
+          </svg>
+          <h3>공연 보기</h3>
+          <p>무대 위의 숨소리까지 들리는 현장감에 끌려요. 같은 공연도 매번 달라서 자꾸 다시 찾게 됩니다.</p>
+        </div>
+        <div class="stub"><span>앙코르까지 함께</span><span class="barcode" aria-hidden="true"></span></div>
+      </li>
+
+      <li class="ticket">
+        <div class="ticket-body">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M43 5 4 20l14 7zM43 5 28 43l-10-16zM18 27v13l6-5.500"/>
+          </svg>
+          <h3>여행 가기</h3>
+          <p>계획에 없던 골목에서 만난 풍경이 제일 오래 남아요. 낯선 동네를 천천히 걷는 여행을 좋아합니다.</p>
+        </div>
+        <div class="stub"><span>창가 자리로</span><span class="barcode" aria-hidden="true"></span></div>
+      </li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>들러주셔서 고맙습니다. 또 만나요!</p>
+  </div>
+</footer>
+
+</body>
+</html>
